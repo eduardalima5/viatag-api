@@ -1,5 +1,5 @@
 
-# ViaTag API 🚗
+# ViaTag API 
 
 **Sistema de gerenciamento de TAGs de pedágio, carteiras digitais e recargas automáticas.**
 
