@@ -1,0 +1,52 @@
+### Abra este arquivo na extensao REST Client do VS Code.
+### Executar em ordem. Cole os IDs recebidos nas variaveis abaixo.
+@base = http://localhost:8080/api/v1
+@vehicleId = 43b1d6e4-a028-4c8a-9d9f-2befda6227b9
+@tagId = 6a35c056-11a5-4f02-bb6c-35d76a0af929
+
+### 1 - Verificar se API esta rodando
+GET {{base}}/health
+
+### 2 - Criar veiculo (placa ficticia)
+POST {{base}}/vehicles
+Content-Type: application/json
+
+{"plate":"ABC1D23","brand":"Fiat","model":"Argo"}
+
+### 3 - Criar TAG (substituir vehicleId)
+POST {{base}}/vehicles/{{vehicleId}}/tags
+
+### 4 - Ativar TAG
+PATCH {{base}}/tags/{{tagId}}/activate
+
+### 5 - Recarregar R$ 50 (referencia unica)
+POST {{base}}/tags/{{tagId}}/recharges
+Content-Type: application/json
+
+{"amount":50.00,"reference":"RECARGA-DEMO-001"}
+
+### 6 - Cobrar pedagio de R$ 12,50
+POST {{base}}/toll-passages
+Content-Type: application/json
+
+{"tagId":"{{tagId}}","eventId":"PASSAGEM-DEMO-001","plaza":"Praca de Pedagio Demo","amount":12.50}
+
+### 7 - Consultar saldo (esperado: R$ 37,50)
+GET {{base}}/tags/{{tagId}}/wallet
+
+### 8 - Consultar historico
+GET {{base}}/tags/{{tagId}}/movements
+
+### 9 - Repetir a passagem do passo 6. A resposta tera replayed=true e saldo nao sera cobrado novamente.
+
+
+### Teste - Saldo insuficiente
+POST {{base}}/toll-passages
+Content-Type: application/json
+
+{
+  "tagId": "{{tagId}}",
+  "eventId": "PASSAGEM-SEM-SALDO-001",
+  "plaza": "Pedagio Teste",
+  "amount": 50.00
+}

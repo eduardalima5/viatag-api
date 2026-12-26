@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: viatag
+      POSTGRES_USER: viatag
+      POSTGRES_PASSWORD: viatag_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - viatag_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viatag -d viatag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  viatag_pg_data:

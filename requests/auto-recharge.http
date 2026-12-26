@@ -1,0 +1,46 @@
+
+@base = http://localhost:8080/api/v1
+@tagId = 6a35c056-11a5-4f02-bb6c-35d76a0af929
+
+### 1 - Configurar recarga automatica
+PUT {{base}}/tags/{{tagId}}/auto-recharge-settings
+Content-Type: application/json
+
+{
+  "enabled": true,
+  "threshold": 20.00,
+  "rechargeAmount": 50.00
+}
+
+### 2 - Consultar configuracao
+GET {{base}}/tags/{{tagId}}/auto-recharge-settings
+
+### 3 - Desativar recarga automatica
+PUT {{base}}/tags/{{tagId}}/auto-recharge-settings
+Content-Type: application/json
+
+{
+  "enabled": false,
+  "threshold": 20.00,
+  "rechargeAmount": 50.00
+}
+
+### Consultar saldo
+GET {{base}}/tags/{{tagId}}/wallet
+
+### Pedagio para disparar recarga automatica
+POST {{base}}/toll-passages
+Content-Type: application/json
+
+{
+  "tagId": "{{tagId}}",
+  "eventId": "PEDAGIO-AUTO-TESTE-002",
+  "plaza": "Praca de Pedagio Teste",
+  "amount": 35.00
+}
+
+### Consultar recargas automaticas
+GET {{base}}/tags/{{tagId}}/auto-recharge-requests
+
+### Confirmar pagamento simulado
+POST {{base}}/auto-recharge-requests/75c284cd-4d6e-48f4-ab2e-962f7b7850b0/confirm
