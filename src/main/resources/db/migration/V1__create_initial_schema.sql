@@ -73,4 +73,3 @@ ALTER TABLE ONLY public.wallets
 ALTER TABLE ONLY public.wallet_movements
     ADD CONSTRAINT fkn2n3d9g4kuoh0d03jr8ghwets FOREIGN KEY (wallet_id) REFERENCES public.wallets(id);
 
-x
