@@ -1,5 +1,5 @@
 
-# ViaTag API 🚗
+# ViaTag API
 
 **API REST para gerenciamento de veículos, TAGs de pedágio, carteiras digitais e recargas automáticas.**
 
